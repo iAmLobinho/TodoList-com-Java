@@ -2,6 +2,9 @@
 
 Gerenciador de tarefas (todo list) em Java, com interface gráfica em Swing e sem bibliotecas externas.
 
+## Modo Branco 
+![Tela do aplicativo Branca]()
+
 ## Funcionalidades
 
 - Adicionar, editar, concluir e excluir tarefas
