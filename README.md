@@ -2,8 +2,27 @@
 
 Gerenciador de tarefas (todo list) em Java, com interface gráfica em Swing e sem bibliotecas externas.
 
-## Modo Branco 
-![Tela do aplicativo Branca]()
+## Modo Temas 
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/white.png" alt="Versão Branca" width="300">
+    </td>
+    <td align="center">
+      <img src="assets/black.png" alt="Versão Preta" width="300">
+    </td>
+    <td align="center">
+      <img src="assets/white+blue.png" alt="Versão White&Blue" width="300">
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Branca</sub></td>
+    <td align="center"><sub>Preta</sub></td>
+    <td align="center"><sub>White & Blue</sub></td>
+  </tr>
+</table>
+
+
 
 ## Funcionalidades
 
