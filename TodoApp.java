@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -82,6 +83,12 @@ public class TodoApp {
     private void abrir() {
         carregar();
         janela = new JFrame("Minhas Tarefas");
+        Image icone = criarIcone();
+        janela.setIconImage(icone);
+        if (Taskbar.isTaskbarSupported()
+                && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE)) {
+            Taskbar.getTaskbar().setIconImage(icone);
+        }
 
         JLabel titulo = new JLabel("Minhas Tarefas");
         titulo.setFont(fonte(Font.BOLD, 28));
@@ -168,6 +175,27 @@ public class TodoApp {
         janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         janela.setVisible(true);
         campo.requestFocusInWindow();
+    }
+
+    /** Desenha um ícone de lista, parecido com o emoji de prancheta. */
+    private static Image criarIcone() {
+        BufferedImage imagem = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = suave(imagem.getGraphics());
+        g.setColor(new Color(0xB9773F)); // prancheta
+        g.fillRoundRect(6, 4, 52, 58, 10, 10);
+        g.setColor(Color.WHITE); // papel
+        g.fillRect(12, 12, 40, 44);
+        g.setColor(new Color(0x9AA0AA)); // prendedor
+        g.fillRoundRect(21, 1, 22, 14, 6, 6);
+        g.setStroke(new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        for (int y = 23; y <= 45; y += 11) {
+            g.setColor(new Color(0x2EAD5B));
+            g.drawPolyline(new int[] {17, 20, 25}, new int[] {y, y + 3, y - 3}, 3);
+            g.setColor(new Color(0x444A57));
+            g.drawLine(32, y, 46, y);
+        }
+        g.dispose();
+        return imagem;
     }
 
     /** Passa para o próximo tema e recria a janela. */
